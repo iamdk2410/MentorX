@@ -1,0 +1,199 @@
+/* --- Coding Challenge Page Specific Styles --- */
+.coding-challenge-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+    align-items: flex-start;
+}
+
+.challenge-problem-area,
+.challenge-editor-area,
+.challenge-output-area {
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    flex: 1; /* Allows them to grow and shrink */
+    min-width: 300px; /* Minimum width before stacking */
+    display: flex;
+    flex-direction: column;
+}
+
+.challenge-problem-area {
+    flex-basis: 45%; /* Takes about half width on larger screens */
+}
+
+.challenge-editor-area {
+    flex-basis: 50%; /* Takes about half width on larger screens */
+}
+
+.challenge-output-area {
+    flex-basis: 100%; /* Takes full width below */
+    margin-top: 0; /* Adjust margin if needed */
+}
+
+.challenge-problem-area h2,
+.challenge-editor-area h3,
+.challenge-output-area h3 {
+    color: #2c3e50;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    text-align: left;
+}
+
+.problem-description,
+.problem-example,
+.problem-hint {
+    font-size: 1.05em;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.problem-example {
+    background-color: #f8f8f8;
+    border-left: 4px solid #f39c12;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    white-space: pre-wrap; /* Preserve whitespace and wrap */
+}
+
+.problem-hint {
+    font-style: italic;
+    color: #777;
+}
+
+.editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.editor-header h3 {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+#language-selector {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    font-size: 0.95em;
+    cursor: not-allowed; /* Indicate it's disabled for now */
+}
+
+#code-editor {
+    width: 100%;
+    height: 300px; /* Fixed height for the editor */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 1em;
+    resize: vertical; /* Allow vertical resizing */
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #fdfdfd;
+    color: #333;
+}
+
+#code-editor:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+#run-code-btn {
+    margin-top: 20px;
+    width: auto; /* Allow button to size to content */
+    padding: 12px 30px;
+    align-self: flex-end; /* Align button to the right */
+}
+
+#output-console {
+    background-color: #222f3e; /* Dark background for console */
+    color: #e0e6eb; /* Light text */
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 100px;
+    max-height: 250px;
+    overflow-y: auto;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.95em;
+    white-space: pre-wrap; /* Preserve whitespace and wrap */
+    word-break: break-all; /* Break long words */
+}
+
+#test-results {
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.test-pass {
+    color: #27ae60; /* Green for pass */
+}
+
+.test-fail {
+    color: #e74c3c; /* Red for fail */
+}
+
+/* Responsive adjustments for coding challenges page */
+@media (max-width: 992px) {
+    .coding-challenge-container {
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+    }
+
+    .challenge-problem-area,
+    .challenge-editor-area,
+    .challenge-output-area {
+        flex-basis: 100%; /* Stack all vertically */
+        width: 100%;
+        max-width: 700px; /* Limit max width for readability */
+    }
+
+    #code-editor {
+        height: 250px; /* Slightly shorter on tablets */
+    }
+}
+
+@media (max-width: 576px) {
+    .coding-challenge-container {
+        padding: 10px;
+        gap: 20px;
+    }
+    .challenge-problem-area,
+    .challenge-editor-area,
+    .challenge-output-area {
+        padding: 20px;
+    }
+    .challenge-problem-area h2,
+    .challenge-editor-area h3,
+    .challenge-output-area h3 {
+        font-size: 1.5em;
+    }
+    .problem-description,
+    .problem-example,
+    .problem-hint,
+    #code-editor,
+    #output-console {
+        font-size: 0.9em;
+    }
+    #code-editor {
+        height: 200px; /* Even shorter on mobile */
+    }
+    #run-code-btn {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+}

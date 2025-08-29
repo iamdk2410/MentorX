@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Login.css">
+    <link rel="icon" href="MentorX_Logo_Design-removebg-preview.png">
+    <title>MentorX - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <img src="MentorX_Logo_Design_1_-removebg-preview(1).png" alt="MentorX Logo" class="login-logo">
+            <h2>Welcome Back!</h2>
+            <p>Please log in to your MentorX account.</p>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <div class="input-group role-selection">
+                    <label>Login As:</label>
+                    <div class="role-radios">
+                        <input type="radio" id="roleMentee" name="role" value="mentee" checked>
+                        <label for="roleMentee">Mentee</label>
+                        <input type="radio" id="roleMentor" name="role" value="mentor">
+                        <label for="roleMentor">Mentor</label>
+                        <input type="radio" id="roleAdmin" name="role" value="admin">
+                        <label for="roleAdmin">Admin</label>
+                    </div>
+                    <div class="error-message" id="roleError"></div>
+                </div>
+
+                <div class="options-group">
+                    <div class="remember-me">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                <button type="submit" class="login-button">Log In</button>
+            </form>
+
+            <p class="signup-link">Don't have an account? <a href="#">Sign Up</a></p>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
