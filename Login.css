@@ -2,12 +2,12 @@ body {
     font-family: 'Poppins', sans-serif;
     margin: 0;
     padding: 0;
-    background: linear-gradient(135deg, #3498db, #2c3e50);
+    background: linear-gradient(135deg, #667eea, #4338CA);
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    color: #333;
+    color: #212529; 
 }
 
 .login-container {
@@ -31,14 +31,14 @@ body {
 
 .login-card h2 {
     font-size: 2em;
-    color: #2c3e50;
+    color: #212529; 
     margin-bottom: 10px;
     font-weight: 700;
 }
 
 .login-card p {
     font-size: 1em;
-    color: #666;
+    color: #6c757d; 
     margin-bottom: 30px;
 }
 
@@ -50,7 +50,7 @@ body {
 .input-group label {
     display: block;
     font-size: 0.9em;
-    color: #555;
+    color: #495057; 
     margin-bottom: 8px;
     font-weight: 600;
 }
@@ -68,9 +68,9 @@ body {
 
 .input-group input[type="email"]:focus,
 .input-group input[type="password"]:focus {
-    border-color: #3498db;
+    border-color: #667eea;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25);
 }
 
 .input-group input.invalid {
@@ -91,7 +91,7 @@ body {
 
 .role-selection > label {
     margin-bottom: 12px;
-    font-size: 1em; /* Make "Login As" label slightly larger */
+    font-size: 1em;
     color: #333;
 }
 
@@ -106,7 +106,7 @@ body {
 }
 
 .role-radios input[type="radio"] {
-    display: none; /* Hide default radio button */
+    display: none; 
 }
 
 .role-radios label {
@@ -119,13 +119,13 @@ body {
     transition: all 0.2s ease;
     font-weight: 500;
     color: #555;
-    margin-bottom: 0; /* Override input-group label margin */
+    margin-bottom: 0; 
 }
 
 .role-radios input[type="radio"]:checked + label {
-    background-color: #3498db;
+    background-color: #667eea;
     color: white;
-    box-shadow: 0 3px 10px rgba(52, 152, 219, 0.3);
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
     font-weight: 600;
 }
 
@@ -134,7 +134,7 @@ body {
 }
 
 .role-radios input[type="radio"]:checked + label:hover {
-    background-color: #2980b9; /* Darker blue on hover when checked */
+    background-color: #5a67d8; 
 }
 
 .options-group {
@@ -148,29 +148,29 @@ body {
 .remember-me {
     display: flex;
     align-items: center;
-    color: #777;
+    color: #6c757d; 
 }
 
 .remember-me input[type="checkbox"] {
     margin-right: 8px;
-    accent-color: #3498db;
+    accent-color: #667eea; 
 }
 
 .forgot-password {
-    color: #3498db;
+    color: #667eea; 
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 .forgot-password:hover {
-    color: #2980b9;
+    color: #5a67d8; 
     text-decoration: underline;
 }
 
 .login-button {
     width: 100%;
     padding: 15px;
-    background-color: #f39c12;
+    background-color: #f9a826;
     color: white;
     border: none;
     border-radius: 8px;
@@ -182,7 +182,7 @@ body {
 }
 
 .login-button:hover {
-    background-color: #e67e22;
+    background-color: #e59400; 
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
@@ -190,18 +190,18 @@ body {
 .signup-link {
     margin-top: 30px;
     font-size: 0.95em;
-    color: #666;
+    color: #6c757d; 
 }
 
 .signup-link a {
-    color: #3498db;
+    color: #667eea; 
     text-decoration: none;
     font-weight: 600;
     transition: color 0.3s ease;
 }
 
 .signup-link a:hover {
-    color: #2980b9;
+    color: #5a67d8;
     text-decoration: underline;
 }
 
@@ -227,33 +227,21 @@ body {
         padding: 10px;
     }
 }
-
-
-
-
-
-
-
-
-
-
-/* --- Loading Screen Styles (Animated) --- */
 .loading-screen {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    /* Subtle radial gradient background for depth */
-    background: radial-gradient(circle at center, #34495e 0%, #2c3e50 100%);
+    background: linear-gradient(135deg, #667eea, #764ba2);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    z-index: 9999; /* Ensure it's on top of everything */
+    z-index: 9999;
     opacity: 1;
     visibility: visible;
-    transition: opacity 0.7s ease-out, visibility 0.7s ease-out; /* Longer transition */
+    transition: opacity 0.7s ease-out, visibility 0.7s ease-out;
     color: white;
     font-size: 1.5em;
     font-weight: 600;
@@ -262,13 +250,12 @@ body {
 .loading-screen.hidden {
     opacity: 0;
     visibility: hidden;
-    pointer-events: none; /* Allows clicks to pass through when hidden */
+    pointer-events: none;
 }
 
 .loading-logo {
-    width: 250px; /* Adjust size as needed */
+    width: 250px;
     height: auto;
-    /* More complex logo animation: bounce, scale, and fade */
     animation: logo-bounce-fade 2s infinite ease-in-out;
     margin-bottom: 20px;
 }
@@ -281,15 +268,11 @@ body {
     100% { transform: scale(0.9) translateY(0px); opacity: 0.7; }
 }
 
-/* Optional: Add a subtle text animation for "Loading..." */
 .loading-screen p {
-    animation: text-fade-in 2s infinite alternate; /* Fades in and out */
+    animation: text-fade-in 2s infinite alternate;
 }
 
 @keyframes text-fade-in {
     0% { opacity: 0.5; }
     100% { opacity: 1; }
 }
-
-/* The rest of your existing CSS for MentorX and SMVEC pages goes here */
-/* ... (your existing style.css content) ... */

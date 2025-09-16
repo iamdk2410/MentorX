@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentee Profile | Priya Sharma</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary-color: #10b981;
+            --success-color: #10b981; /* Alias for secondary */
+            --warning-color: #f59e0b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+            --heading-color: #1e293b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0; 
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            background-color: var(--card-bg);
+            padding: 0 40px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar .nav-links { list-style: none; margin: 0; padding: 0; display: flex; }
+        .navbar .nav-links a { display: block; padding: 20px 16px; text-decoration: none; color: var(--text-color); font-weight: 600; font-size: 15px; transition: color 0.3s, border-bottom 0.3s; border-bottom: 3px solid transparent; }
+        .navbar .nav-links a:hover { color: var(--primary-color); }
+        .navbar .nav-links a.active { color: var(--primary-color); border-bottom: 3px solid var(--primary-color); }
+
+        .back-btn { text-decoration: none; padding: 8px 16px; background-color: var(--primary-color); color: white; border-radius: 8px; font-weight: 500; transition: background-color 0.3s ease; }
+        .back-btn:hover { background-color: var(--primary-hover); }
+
+        /* --- Main Container & Layout --- */
+        .page-container { max-width: 1200px; margin: 0 auto; padding: 30px 40px; }
+        .profile-section { background-color: var(--card-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 12px; margin-bottom: 25px; box-shadow: var(--shadow); }
+        .section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        
+        h1, h2, h3 { color: var(--heading-color); margin-top: 0; }
+        h1 { font-size: 2.25rem; margin-bottom: 5px; padding-bottom: 10px; }
+        h2 { border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        h3 { margin-bottom: 15px; }
+
+        .mentee-status { font-size: 1.1rem; color: var(--secondary-color); font-weight: 600; }
+
+        /* --- Form, Table & List Styles --- */
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .details-grid p { margin: 0; line-height: 1.6; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; box-sizing: border-box; transition: border-color 0.3s, box-shadow 0.3s; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2); }
+        
+        .btn { padding: 12px 20px; border: none; background-color: var(--primary-color); color: white; border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.3s; }
+        .btn:hover { background-color: var(--primary-hover); }
+        .btn-success { background-color: var(--success-color); }
+        .btn-success:hover { background-color: #059669; }
+        .btn-warning { background-color: var(--warning-color); color: #422006;}
+        .btn-warning:hover { background-color: #d97706; }
+
+        /* --- Submitted Task Review Styles --- */
+        .submitted-task-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            background-color: #f8fafc;
+        }
+        .task-review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .task-review-header h4 { margin: 0; font-size: 1.2rem; }
+        .task-review-header span { font-size: 0.9rem; color: var(--text-color); }
+
+        .submitted-links a {
+            display: inline-block;
+            margin-right: 1.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .submitted-links a:hover { text-decoration: underline; }
+        .submitted-links i { margin-right: 0.5rem; }
+        
+        .review-form-actions { display: flex; gap: 1rem; }
+
+        /* Responsive */
+        @media (max-width: 900px) { .section-grid { grid-template-columns: 1fr; } }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#details">Details</a></li>
+            <li><a href="#tasks">Assign Task</a></li>
+            <li><a href="#review-tasks">Review Tasks</a></li>
+            <li><a href="#results">Results</a></li>
+        </ul>
+        <a href="mymentees.html" class="back-btn">⬅ Back to List</a>
+    </nav>
+
+    <div class="page-container">
+        
+        <section id="details" class="profile-section">
+            <h1>Priya Sharma</h1>
+            <p class="mentee-status">Active Mentee - Advanced Web Development</p>
+            <div class="details-grid" style="margin-top: 20px;">
+                <p><strong>Email:</strong> priya.sharma@example.com</p>
+                <p><strong>Phone:</strong> +91-9876543210</p>
+                <p><strong>Start Date:</strong> August 1, 2025</p>
+                <p><strong>Course Progress:</strong> 65%</p>
+            </div>
+        </section>
+
+        <section id="tasks" class="profile-section">
+            <h2>Assign a New Task</h2>
+            <form>
+                <div class="form-group">
+                    <label for="task-title">Task Title</label>
+                    <input type="text" id="task-title" placeholder="e.g., Build a REST API">
+                </div>
+                <div class="form-group">
+                    <label for="task-description">Description</label>
+                    <textarea id="task-description" rows="4" placeholder="Provide detailed instructions..."></textarea>
+                </div>
+                <button type="submit" class="btn">Assign Task</button>
+            </form>
+        </section>
+        
+        <section id="review-tasks" class="profile-section">
+            <h2>Review Submitted Tasks</h2>
+            <div class="submitted-task-item" id="review-item-1">
+                <div class="task-review-header">
+                    <h4>Create a Responsive Landing Page</h4>
+                    <span>Submitted: Sep 15, 2025</span>
+                </div>
+                <div class="form-group submitted-links">
+                    <a href="https://github.com/priya-sharma/landing-page-project" target="_blank">
+                        <i class="fa-brands fa-github"></i> View GitHub Repo
+                    </a>
+                    <a href="#">
+                        <i class="fa-solid fa-file-arrow-down"></i> View Uploaded Files
+                    </a>
+                </div>
+                <form class="review-form">
+                    <div class="form-group">
+                        <label for="feedback">Your Feedback</label>
+                        <textarea id="feedback" rows="4" placeholder="Provide constructive feedback..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="score">Score (Optional)</label>
+                        <input type="text" id="score" placeholder="e.g., 95/100">
+                    </div>
+                    <div class="review-form-actions">
+                        <button type="button" class="btn btn-success"><i class="fa-solid fa-check-circle"></i> Mark as Completed</button>
+                        <button type="button" class="btn btn-warning"><i class="fa-solid fa-arrows-rotate"></i> Request Revision</button>
+                    </div>
+                </form>
+            </div>
+            </section>
+
+
+        <section id="results" class="profile-section">
+            <h2>Test Results</h2>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Test Name</th>
+                        <th>Date Taken</th>
+                        <th>Score (%)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HTML & CSS Basics</td>
+                        <td>August 15, 2025</td>
+                        <td>92</td>
+                        <td>Passed</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+<script>
+    // --- Review Form Submission Simulation ---
+    document.addEventListener('DOMContentLoaded', function() {
+        const reviewSection = document.getElementById('review-tasks');
+
+        reviewSection.addEventListener('click', function(e) {
+            const button = e.target.closest('.btn');
+            if (!button || !button.closest('.review-form')) return;
+
+            const reviewItem = button.closest('.submitted-task-item');
+            const taskTitle = reviewItem.querySelector('h4').textContent;
+
+            if (button.classList.contains('btn-success')) {
+                if(confirm(`Mark "${taskTitle}" as completed?`)) {
+                    alert('Feedback submitted and task marked as complete!');
+                    reviewItem.remove(); // Remove from review queue
+                }
+            } else if (button.classList.contains('btn-warning')) {
+                if(confirm(`Request revision for "${taskTitle}"?`)) {
+                    alert('Feedback sent and revision requested!');
+                    reviewItem.remove(); // Remove from review queue
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>

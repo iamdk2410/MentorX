@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/mentee/mymentor.css">
+  <link rel="stylesheet" href="/mentee/layout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>MentorX-Mentee</title>
+  <style>
+    /* --- Modal Styles --- */
+    .modal {
+      display: none; /* Hidden by default */
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+    .modal-content {
+      background: #fff;
+      margin: 8% auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 400px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      animation: slideUp 0.3s ease;
+    }
+    .close {
+      float: right;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #666;
+    }
+    .close:hover { color: #000; }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* --- Animated View Button --- */
+    .view-btn {
+      background: #007BFF;
+      color: white;
+      border: none;
+      padding:8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .view-btn:hover {
+      background: #0056b3;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    }
+
+    .view-btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+    
+<div class="parent">
+  <div class="div1">
+    <h1>MentorX</h1>
+    <hr>
+    <nav>
+      <ul>
+                <li><a href="/mentee/Mentee.html" ><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="/mentee/mymentor.html"><i class="fa-solid fa-user-group"></i> My mentors</a></li>
+                <li><a href="/mentee/findaMentor.html"class="active"><i class="fa-solid fa-magnifying-glass"></i> Find a mentor</a></li>
+                <li><a href="task.html" ><i class="fa-solid fa-list-check"></i> Tasks</a></li>
+                <li><a href="/mentee/session.html"><i class="fa-solid fa-calendar"></i> Sessions</a></li>
+                <li><a href="/mentee/message.html"><i class="fa-solid fa-envelope"></i> Messages</a></li>
+                <li><a href="/mentee/settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="div2">
+    <div class="topbar">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="mentorSearch" placeholder="Search for mentors, topics...">
+      </div>
+    </div>
+
+    <div class="mentorList">
+
+      <div class="mentorListCard">
+        <h3><i class="fa-solid fa-user"></i> Alex Johnson</h3>
+        <h4>Mentoring Courses</h4>
+        <h5>HTML | CSS | JavaScript</h5>
+        <br>
+        <button class="request-btn">Send Request</button>
+        <button class="view-btn" onclick="openModal('alex')">View</button>
+      </div>
+
+      <div class="mentorListCard">
+        <h3><i class="fa-solid fa-user"></i> Sarah Lee</h3>
+        <h4>Mentoring Courses</h4>
+        <h5>Python | AI & ML</h5>
+        <br>
+        <button class="request-btn">Send Request</button>
+        <button class="view-btn" onclick="openModal('sarah')">View</button>
+      </div>
+
+      <div id="mentorModal" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="closeModal()">&times;</span>
+          <div id="modalDetails"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // --- Modal Functions ---
+  function openModal(mentor) {
+    const modal = document.getElementById("mentorModal");
+    const modalDetails = document.getElementById("modalDetails");
+
+    if (mentor === "alex") {
+      modalDetails.innerHTML = `
+        <h2>Alex Johnson</h2>
+        <p><strong>Expertise:</strong> HTML, CSS, JavaScript</p>
+        <p><strong>Experience:</strong> 5 years in Web Development</p>
+        <p><strong>Number of Mentees:</strong> 10</p>
+      `;
+    } else if (mentor === "sarah") {
+      modalDetails.innerHTML = `
+        <h2>Sarah Lee</h2>
+        <p><strong>Expertise:</strong> Python, AI & ML</p>
+        <p><strong>Experience:</strong> 7 years in AI Research</p>
+        <p><strong>Number of Mentees:</strong> 10</p>
+
+      `;
+    }
+
+    modal.style.display = "block"; // show modal
+  }
+
+  function closeModal() {
+    document.getElementById("mentorModal").style.display = "none";
+  }
+
+  // Close when clicking outside
+  window.onclick = function(event) {
+    const modal = document.getElementById("mentorModal");
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  }
+
+  // ✅ NEW: Search Bar Functionality
+  document.getElementById('mentorSearch').addEventListener('keyup', function() {
+    // 1. Get the search term and convert to lower case
+    let searchTerm = this.value.toLowerCase();
+    
+    // 2. Get all the mentor cards
+    let mentorCards = document.querySelectorAll('.mentorListCard');
+
+    // 3. Loop through each card
+    mentorCards.forEach(function(card) {
+      // 4. Get the text content of the card
+      let cardText = card.textContent.toLowerCase();
+
+      // 5. Check if the card's text includes the search term
+      if (cardText.includes(searchTerm)) {
+        // If it matches, show the card
+        card.style.display = ""; 
+      } else {
+        // If it doesn't match, hide the card
+        card.style.display = "none"; 
+      }
+    });
+  });
+
+</script>
+
+</body>
+</html>

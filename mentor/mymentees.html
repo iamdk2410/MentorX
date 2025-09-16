@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/mentor/mymentor.css">
+    <link rel="stylesheet" href="/mentor/layout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>MentorX-Mentee</title>
+</head>
+<body>
+    
+<div class="parent">
+    <div class="div1">
+        <h1>MentorX</h1>
+        <hr>
+        <nav>
+            <ul>
+                <li><a href="/mentor/Mentor.html" ><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="/mentor/mymentees.html"class="active"><i class="fa-solid fa-user-group"></i> My mentees</a></li>
+                <li><a href="/mentor/request.html"><i class="fa-solid fa-bell"></i> Requests</a></li>
+                <li><a href="/mentor/message.html"><i class="fa-solid fa-envelope"></i> Messages</a></li>
+                <li><a href="/mentor/session.html"><i class="fa-solid fa-calendar"></i> Sessions</a></li>
+                <li><a href="/mentor/settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="div2" id="mainContent">
+        <div class="topbar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="mentorSearch" placeholder="Search for mentees, topics...">
+            </div>
+        </div>
+
+        <div class="mentorList">
+            <div class="mentorListCard">
+                <h3><i class="fa-solid fa-user"></i> Alex Johnson</h3>
+                <h4>Mentoring Course</h4>
+                <h5>HTML</h5>
+                <br>
+                <button class="request-btn" onclick="viewProfile('Alex Johnson')">View</button>
+            </div>
+
+            <div class="mentorListCard">
+                <h3><i class="fa-solid fa-user"></i> Sarah Lee</h3>
+                <h4>Mentoring Courses</h4>
+                <h5>Python | AI & ML</h5>
+                <br>
+                <button class="request-btn" onclick="viewProfile('Sarah Lee')">View</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+  // ✅ NEW: This function redirects to a new page with the mentor's name in the URL
+  function viewProfile(name) {
+    window.location.href = `profile.html?name=${encodeURIComponent(name)}`;
+  }
+
+  // Search Bar Functionality (remains the same)
+  document.getElementById('mentorSearch').addEventListener('keyup', function() {
+    let searchTerm = this.value.toLowerCase();
+    let mentorCards = document.querySelectorAll('.mentorListCard');
+
+    mentorCards.forEach(function(card) {
+      let cardText = card.textContent.toLowerCase();
+      if (cardText.includes(searchTerm)) {
+        card.style.display = ""; 
+      } else {
+        card.style.display = "none"; 
+      }
+    });
+  });
+</script>
+    
+</body>
+</html>

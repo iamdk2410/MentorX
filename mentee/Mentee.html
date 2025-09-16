@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/mentee/mentee.css">
+    <link rel="stylesheet" href="/mentee/layout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>MentorX-Mentee</title>
+</head>
+<body>
+    
+<div class="parent">
+    <div class="div1">
+        <h1>MentorX</h1>
+        <hr>
+        <nav>
+            <ul>
+                <li><a href="/mentee/Mentee.html" class="active"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="/mentee/mymentor.html"><i class="fa-solid fa-user-group"></i> My mentors</a></li>
+                <li><a href="/mentee/findaMentor.html"><i class="fa-solid fa-magnifying-glass"></i> Find a mentor</a></li>
+                <li><a href="task.html" ><i class="fa-solid fa-list-check"></i> Tasks</a></li>
+                <li><a href="/mentee/session.html"><i class="fa-solid fa-calendar"></i> Sessions</a></li>
+                <li><a href="/mentee/message.html"><i class="fa-solid fa-envelope"></i> Messages</a></li>
+                <li><a href="/mentee/settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+
+        </nav>
+    </div>
+    <div class="div2">
+        <div class="topbar">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search for mentors, topics...">
+        </div>
+        </div>
+        <h1 style="font-size: 30px;font-weight: bold;color: #4a3aff;margin-bottom: 20px;">Welcome back, Deepak!</h1>
+        <div class="learn">
+        <div class="learningstatus">
+            <h3>Learning Courses</h3>
+            <p>Python</p>
+            <p>Java</p>
+            <p>Logic Building</p>
+        </div>
+
+         <div class="dashboard-row">
+  <!-- Progress Chart -->
+  <div class="card chart-card">
+    <canvas id="learningChart"></canvas>
+  </div>
+</div>
+</div>
+  <!-- Streak Calendar -->
+<!-- Streak Calendar -->
+<div class="card calendar-card">
+  <h3>
+    <i class="fa-solid fa-calendar-days" style="margin-right:8px; color:#4a3aff;"></i>
+    Streak Calendar
+  </h3>
+  <div class="streak-header" id="streakHeader"></div>
+  <div class="streak-calendar" id="streakCalendar"></div>
+</div>
+
+
+
+
+
+    </div>
+    <div class="div3">
+        <div class="cards3">
+        <h3>Your Tasks</h3>
+        <p>Practice Building a Portfolio</p>
+        <p>Practice if/else in Python</p>
+        <p>Practice for loops</p>
+</div>
+    </div>
+</div>
+    
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('learningChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], // timeline
+        datasets: [
+            {
+                label: 'Python',
+                data: [20, 40, 60, 80], // progress over time
+                borderColor: '#4a3aff',
+                backgroundColor: 'rgba(74, 58, 255, 0.1)',
+                fill: false,
+                tension: 0.4,
+                pointBackgroundColor: '#4a3aff',
+                pointRadius: 5
+            },
+            {
+                label: 'Java',
+                data: [10, 25, 45, 55],
+                borderColor: '#ff5722',
+                backgroundColor: 'rgba(255, 87, 34, 0.1)',
+                fill: false,
+                tension: 0.4,
+                pointBackgroundColor: '#ff5722',
+                pointRadius: 5
+            },
+            {
+                label: 'Logic Building',
+                data: [15, 35, 50, 70],
+                borderColor: '#00b894',
+                backgroundColor: 'rgba(0, 184, 148, 0.1)',
+                fill: false,
+                tension: 0.4,
+                pointBackgroundColor: '#00b894',
+                pointRadius: 5
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: true,
+                position: 'bottom'
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { stepSize: 20 }
+            }
+        }
+    }
+});
+</script>
+
+<script>
+const streakHeader = document.getElementById("streakHeader");
+const streakCalendar = document.getElementById("streakCalendar");
+
+const today = new Date();
+const year = today.getFullYear();
+const month = today.getMonth();
+
+// Month names
+const monthNames = ["January","February","March","April","May","June",
+                    "July","August","September","October","November","December"];
+
+streakHeader.textContent = monthNames[month] + " " + year;
+
+// Get number of days in this month
+const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+// Example streak data (0=missed, 0.5=partial, 1=full)
+const streakData = Array.from({length: daysInMonth}, () => Math.random() > 0.7 ? 1 : (Math.random() > 0.5 ? 0.5 : 0));
+
+for (let day = 1; day <= daysInMonth; day++) {
+  const val = streakData[day - 1];
+  const dayDiv = document.createElement("div");
+  dayDiv.classList.add("streak-day");
+
+  if (val === 1) dayDiv.classList.add("active");
+  else if (val === 0.5) dayDiv.classList.add("partial");
+
+  dayDiv.innerHTML = `<div>${day}</div><span>${monthNames[month].slice(0,3)}</span>`;
+  streakCalendar.appendChild(dayDiv);
+}
+</script>
+
+
+
+
+
+
+</body>
+</html>

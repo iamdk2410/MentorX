@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/mentor/mentor.css">
+    <link rel="stylesheet" href="/mentor/layout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>MentorX - Mentee Requests</title>
+    <style>
+        /* General Styles for the Page */
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --success-color: #10b981;
+            --success-hover: #059669;
+            --danger-color: #ef4444;
+            --danger-hover: #dc2626;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+            --heading-color: #1e293b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        /* Styles for DIV 2 (Main Content) */
+        .div2 {
+            padding: 2rem;
+            background-color: var(--bg-color);
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+        .header h2 {
+            color: var(--heading-color);
+            font-size: 2rem;
+            margin: 0;
+        }
+        .header p {
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        /* Request Cards */
+        .requests-list {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Responsive grid */
+        }
+
+        .request-card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .request-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+        .request-header img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+        }
+        .request-header .mentee-info h4 {
+            margin: 0;
+            color: var(--heading-color);
+            font-size: 1.25rem;
+        }
+        .request-header .mentee-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .request-details {
+            margin-bottom: 1.5rem;
+            flex-grow: 1; /* Allows card to expand and push buttons to bottom */
+        }
+        .request-details p {
+            margin: 0.5rem 0;
+            line-height: 1.5;
+        }
+        .request-details strong {
+            color: var(--heading-color);
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: auto; /* Pushes action buttons to the bottom */
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 0.75rem 1.25rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex: 1; /* Makes buttons take equal width */
+        }
+
+        .btn-accept {
+            background-color: var(--success-color);
+            color: white;
+        }
+        .btn-accept:hover {
+            background-color: var(--success-hover);
+        }
+
+        .btn-reject {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        .btn-reject:hover {
+            background-color: var(--danger-hover);
+        }
+
+        /* Styles for DIV 3 (Right Panel) */
+        .div3 {
+            padding: 2rem;
+            border-left: 1px solid var(--border-color);
+            background-color: #fdfdff;
+        }
+
+        .dashboard-section {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        .dashboard-section h3 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            color: var(--heading-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+
+        .stats-summary p {
+            margin: 0.75rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+        .stats-summary strong {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .tip-card {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+        .tip-card ul {
+            padding-left: 1.25rem;
+            margin: 0.5rem 0;
+        }
+        .tip-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .requests-list {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        @media (max-width: 768px) {
+            .div2, .div3 {
+                padding: 1rem;
+            }
+            .requests-list {
+                grid-template-columns: 1fr; /* Stack requests on small screens */
+            }
+            .request-actions {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    
+<div class="parent">
+    <div class="div1">
+        <h1>MentorX</h1>
+        <hr>
+        <nav>
+            <ul>
+                <li><a href="/mentor/Mentor.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="/mentor/mymentees.html"><i class="fa-solid fa-user-group"></i> My mentees</a></li>
+                <li><a href="/mentor/request.html" class="active"><i class="fa-solid fa-bell"></i> Requests</a></li>
+                <li><a href="/mentor/message.html"><i class="fa-solid fa-envelope"></i> Messages</a></li>
+                <li><a href="/mentor/sessions.html"><i class="fa-solid fa-calendar"></i> Sessions</a></li>
+                <li><a href="/mentor/settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="div2">
+        <header class="header">
+            <h2>Mentee Requests</h2>
+            <p>Review and manage incoming mentorship requests from potential mentees.</p>
+        </header>
+
+        <div class="requests-list">
+            
+            <div class="request-card" id="request-1">
+                <div class="request-header">
+                    <img src="https://i.pravatar.cc/70?u=mentee1" alt="Ravi Kumar">
+                    <div class="mentee-info">
+                        <h4>Ravi Kumar</h4>
+                        <p>Interested in: Frontend Development (React)</p>
+                    </div>
+                </div>
+                <div class="request-details">
+                    <p><strong>Message:</strong> "Hi Alex, I'm an aspiring frontend developer looking for guidance in React and best practices. Your profile really stands out!"</p>
+                    <p><strong>Experience:</strong> 2 years in HTML/CSS/JS</p>
+                    <p><strong>Goal:</strong> Build a portfolio of modern web apps.</p>
+                    <p><strong>Sent:</strong> Sep 14, 2025</p>
+                </div>
+                <div class="request-actions">
+                    <button class="btn btn-accept" data-request-id="1"><i class="fa-solid fa-check"></i> Accept</button>
+                    <button class="btn btn-reject" data-request-id="1"><i class="fa-solid fa-xmark"></i> Reject</button>
+                </div>
+            </div>
+
+            <div class="request-card" id="request-2">
+                <div class="request-header">
+                    <img src="https://i.pravatar.cc/70?u=mentee2" alt="Alia Khan">
+                    <div class="mentee-info">
+                        <h4>Alia Khan</h4>
+                        <p>Interested in: Backend Engineering (Python/Django)</p>
+                    </div>
+                </div>
+                <div class="request-details">
+                    <p><strong>Message:</strong> "Hello Alex, I'm a recent CS graduate eager to learn backend development with Python. Would love to learn from your experience."</p>
+                    <p><strong>Experience:</strong> Basic Python, university projects.</p>
+                    <p><strong>Goal:</strong> Land an entry-level backend role.</p>
+                    <p><strong>Sent:</strong> Sep 10, 2025</p>
+                </div>
+                <div class="request-actions">
+                    <button class="btn btn-accept" data-request-id="2"><i class="fa-solid fa-check"></i> Accept</button>
+                    <button class="btn btn-reject" data-request-id="2"><i class="fa-solid fa-xmark"></i> Reject</button>
+                </div>
+            </div>
+
+            <div class="request-card" id="request-3">
+                <div class="request-header">
+                    <img src="https://i.pravatar.cc/70?u=mentee3" alt="Sameer Gupta">
+                    <div class="mentee-info">
+                        <h4>Sameer Gupta</h4>
+                        <p>Interested in: Mobile App Development (Flutter)</p>
+                    </div>
+                </div>
+                <div class="request-details">
+                    <p><strong>Message:</strong> "Hey Alex, I'm exploring Flutter for cross-platform mobile apps. Seeking a mentor to guide me through the ecosystem."</p>
+                    <p><strong>Experience:</strong> Some programming, new to Flutter.</p>
+                    <p><strong>Goal:</strong> Develop and deploy a simple mobile app.</p>
+                    <p><strong>Sent:</strong> Sep 08, 2025</p>
+                </div>
+                <div class="request-actions">
+                    <button class="btn btn-accept" data-request-id="3"><i class="fa-solid fa-check"></i> Accept</button>
+                    <button class="btn btn-reject" data-request-id="3"><i class="fa-solid fa-xmark"></i> Reject</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="div3">
+        <div class="dashboard-section">
+            <h3>Request Summary</h3>
+            <div class="stats-summary">
+                <p>Total Pending: <strong>3</strong></p>
+                <p>Accepted This Month: <strong>5</strong></p>
+                <p>Rejected This Month: <strong>1</strong></p>
+            </div>
+        </div>
+
+        <div class="dashboard-section tip-card">
+            <h3>Mentoring Tip</h3>
+            <p>When reviewing requests, consider:</p>
+            <ul>
+                <li>Their learning goals and if they align with your expertise.</li>
+                <li>Their enthusiasm and commitment to the mentorship.</li>
+                <li>The time commitment you can realistically offer.</li>
+            </ul>
+            <p>A good match leads to a successful mentorship!</p>
+        </div>
+    </div>
+</div>
+    
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const requestsList = document.querySelector('.requests-list');
+
+        requestsList.addEventListener('click', function(e) {
+            const button = e.target.closest('.btn');
+            if (!button) return; // Not a button related to requests
+
+            const requestId = button.dataset.requestId;
+            const requestCard = document.getElementById(`request-${requestId}`);
+
+            if (button.classList.contains('btn-accept')) {
+                if (confirm('Are you sure you want to accept this mentee?')) {
+                    alert(`Request ${requestId} Accepted!`);
+                    requestCard.remove(); // Remove the card from the UI
+                    // In a real application, you would send this to a server
+                }
+            } else if (button.classList.contains('btn-reject')) {
+                if (confirm('Are you sure you want to reject this mentee?')) {
+                    alert(`Request ${requestId} Rejected!`);
+                    requestCard.remove(); // Remove the card from the UI
+                    // In a real application, you would send this to a server
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
